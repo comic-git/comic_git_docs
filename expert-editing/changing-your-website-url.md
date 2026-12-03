@@ -38,6 +38,44 @@ To change it:
 
     <figure><img src="../.gitbook/assets/change_repo02_rename.png" alt=""><figcaption></figcaption></figure>
 
+## Hosting outside GitHub Pages
+
+For both [SFTP](hosting-comic_git-elsewhere.md#sftp) and
+[Neocities](hosting-comic_git-elsewhere.md#neocities), set the comic domain and
+comic subdirectory explicitly. Selecting a deployment target does not update
+these values. Otherwise, a GitHub Actions build can still generate URLs for your
+GitHub Pages address.
+
+Use the domain where readers visit your comic, not the SFTP server address or
+your GitHub repository name. For example, a Neocities site at
+`https://mycomic.neocities.org/` needs these values in the existing section of
+`your_content/comic_info.ini`:
+
+```ini
+[Comic Settings]
+Comic domain = mycomic.neocities.org
+Comic subdirectory =
+```
+
+For TOML, edit the existing `[site]` table in `your_content/comic_info.toml`:
+
+```toml
+[site]
+comic_domain = "mycomic.neocities.org"
+comic_subdirectory = ""
+```
+
+For an SFTP site at `https://comic.example.com/`, use `comic.example.com` and
+the same empty subdirectory. If your comic is published at
+`https://example.com/comic/`, use `example.com` and `comic` instead. These settings
+control generated links; they do not move uploaded files or configure the server.
+
+Use your site's published HTTPS address. For a custom domain, follow your hosting
+provider's instructions for DNS and HTTPS; on Neocities, follow its custom-domain
+setup if that option is available for your account. Using the supplied
+`mycomic.neocities.org` address does not require setting up your own DNS records.
+The GitHub Pages DNS and Pages settings below apply only to sites hosted on GitHub Pages.
+
 ## Moving to a Custom Domain
 
 At some point, you will likely want to host your comic from a custom domain, so your readers don't have to keep going to your github.io URL. Fortunately, GitHub Pages supports this!
@@ -84,44 +122,18 @@ GitHub provides more detail on DNS records and what values to enter for them. Se
 
 The page will reload with a blue banner that says `Custom domain "<domain name>" saved.`
 
-### Create a CNAME file in your Repository
+### Set the published address in comic_git
 
-In your repository, create a new file called `CNAME` with no extension. In the file, add only a single line with your new domain, e.g. `www.bestcomic.com`
+In the existing [Comic Settings] section of `your_content/comic_info.ini`, set
+the same domain you entered in GitHub's Pages settings. Leave the subdirectory
+empty when your comic is served at the root of that domain.
 
-<details>
+```ini
+[Comic Settings]
+Comic domain = www.bestcomic.com
+Comic subdirectory =
+```
 
-<summary>How do I make a file with no file extension?</summary>
-
-Windows by default makes it difficult to create files with no file extension. This section will walk you through a simple method to do so, but any method will work.
-
-First, open File Explorer and go to the View tab, and check the box "File name extensions".
-
-<figure><img src="../.gitbook/assets/image (5).png" alt=""><figcaption></figcaption></figure>
-
-Then, go to your repository. Right-click anywhere in the background of the folder, and go to New > Text Document.
-
-<figure><img src="../.gitbook/assets/image (8).png" alt=""><figcaption></figcaption></figure>
-
-This will create a new text document in your folder and highlight the name to let you change it.
-
-Select the whole filename, including the `.txt` extension, and replace it with `CNAME` and hit enter. A dialog will pop up warning you that the file "might become unusable". This is normal, and you can finish renaming the file by clicking **Yes**.
-
-<figure><img src="../.gitbook/assets/image (9).png" alt=""><figcaption></figcaption></figure>
-
-The CNAME file has now been created, and it should look like below.
-
-<figure><img src="../.gitbook/assets/image (10).png" alt=""><figcaption></figcaption></figure>
-
-Now, open the file so you can add your domain by right-clicking the file and clicking **Open with.**
-
-<figure><img src="../.gitbook/assets/image (11).png" alt=""><figcaption></figcaption></figure>
-
-In the new dialog that pops up, select **Notepad** and click **OK**.
-
-<figure><img src="../.gitbook/assets/image (12).png" alt=""><figcaption></figcaption></figure>
-
-This will open the file in Notepad. Add only a single line with your new domain, e.g. `www.bestcomic.com`
-
-Save and close Notepad, then commit and push your new CNAME file up to your repo. Your website will rebuild and deploy, and should now be accessible from your custom domain!
-
-</details>
+GitHub Pages uses the domain saved in its settings for GitHub Actions deployments.
+comic_git uses the values above to generate navigation, RSS, and social preview URLs.
+Commit and push the config change, then check the rebuilt site at your custom domain.
