@@ -29,9 +29,12 @@ Engine version = 1.1
 uses: comic-git/comic_git_engine/.github/workflows/build_site.yaml@v1.1
 ```
 
+If your workflow limits token permissions, keep the [caller permissions required
+by the reusable workflow](../expert-editing/github-actions-build-options.md#caller-permissions).
+
 5. Move files that need to go at the root-level of your website into the `your_content/site_root/` folder. Create that folder if necessary.
 
-Move only the files that need to appear at the root of the published website into it. Even an uncustomized older comic_git repository normally has `favicon.ico` and `.nojekyll` in the repository root, so move those files to `your_content/site_root/favicon.ico` and `your_content/site_root/.nojekyll`. You may have other files that need to be moved as well, like `CNAME` if you use a custom domain.
+Move only the files that need to appear at the root of the published website into it. Even an uncustomized older comic_git repository normally has `favicon.ico` and `.nojekyll` in the repository root, so move those files to `your_content/site_root/favicon.ico` and `your_content/site_root/.nojekyll`. If you use a custom domain, follow [the custom-domain setup](../expert-editing/changing-your-website-url.md#moving-to-a-custom-domain) to configure the published address.
 
 {% hint style="warning" %}
 Do **not** move every file or folder from the repository root. Leave repository and build files such as `.gitignore`, `.gitattributes`, `.gitmodules`, `README.md`, `LICENSE`, `.github/`, `comic_git_engine/`, and `your_content/` where they are. If you can see a `.git/` folder, leave that in place too. These items help GitHub and comic_git manage and build your site; they are not files for the published website.
@@ -57,7 +60,7 @@ Version 1.1 adds several end-user features, including:
 * structured per-image titles, alt text, and thumbnails on multi-image pages
 * page-based or image-based Archive entries, including text-only page support
 * customizable [Social Media Previews](../advanced-editing/social-media-previews.md)
-* built-in support for deploying to [Neocities](../expert-editing/hosting-comic_git-elsewhere.md#uploading-to-neocities)
+* built-in support for deploying to [Neocities](../expert-editing/hosting-comic_git-elsewhere.md#neocities)
 * a documented [Webring](../advanced-editing/webring.md) feature
 * more RSS feed options for [Extra Comics](../advanced-editing/adding-an-rss-feed.md)
 
@@ -113,7 +116,7 @@ In particular:
 * use `NEOCITIES_CLEAN`, not `NEOCITIES_CLEAR`
 * make sure your Neocities API token is stored as `NEOCITIES_API_TOKEN`
 
-See [Hosting comic_git Elsewhere](../expert-editing/hosting-comic_git-elsewhere.md#uploading-to-neocities) for the current setup.
+See [Hosting comic_git Elsewhere](../expert-editing/hosting-comic_git-elsewhere.md#neocities) for the current setup.
 
 ### Webring behavior may need updating
 

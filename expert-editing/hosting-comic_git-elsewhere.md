@@ -20,7 +20,7 @@ still be in the copied content unless the legacy deletion flag removes them firs
 
 With engine 1.1.1 or later, use selective copying for a manual deployment build:
 
-1. Run `python comic_git_engine\src\build\build_site.py --selective-copy` from your comic repository.
+1. Run `python comic_git_engine/src/build/build_site.py --selective-copy` from your comic repository.
 2. Check the finished `build` folder, including any required hidden-file exceptions.
 3. Upload the contents of `build` to your web server.
 
@@ -146,10 +146,16 @@ the secret. comic_git deliberately refuses unverified or changed keys.
 
 ### 4. Enable automatic SFTP deployment
 
-Edit `.github/workflows/main.yaml`. Keep your existing `on:` triggers and replace
-the `call-build-site` job with this, substituting your host and directory:
+Edit `.github/workflows/main.yaml`. Keep your existing `on:` triggers. Add or
+update the top-level `permissions:` block and replace the `call-build-site` job
+as shown, using your host and directory.
 
 ```yaml
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   call-build-site:
     uses: comic-git/comic_git_engine/.github/workflows/build_site.yaml@v1.1
@@ -163,6 +169,9 @@ jobs:
       SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
       SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
 ```
+
+GitHub validates the reusable workflow's requested permissions before it starts.
+Keep these permissions for SFTP and Neocities even when the Pages job is skipped.
 
 Keep the separate `build` output folder. The SFTP build removes unapproved hidden
 files from generated output, so it cannot use your source checkout as its output.
@@ -355,9 +364,16 @@ settings automatically.
 
 ### Minimal Neocities workflow
 
-To deploy to Neocities, update the `call-build-site` job in your `.github/workflows/main.yaml` file so it looks like this:
+In `.github/workflows/main.yaml`, keep your existing `on:` triggers. Add or
+update the top-level `permissions:` block and replace the `call-build-site` job
+as shown.
 
 ```yaml
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   call-build-site:
     uses: comic-git/comic_git_engine/.github/workflows/build_site.yaml@v1.1

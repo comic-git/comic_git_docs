@@ -78,7 +78,7 @@ Your next step is to install the libraries needed for comic\_git to build your w
 Open up your Command Prompt/Terminal in your base repo directory and type the following command:
 
 ```
-python -m pip install -r comic_git_engine\requirements.txt
+python -m pip install -r comic_git_engine/requirements.txt
 ```
 
 pip will then install a number of Python packages on your computer. Once it's done, you'll see something like below:
@@ -90,10 +90,10 @@ Successfully installed Jinja2-2.11.2 MarkupSafe-1.1.1 Pillow-7.2.0 markdown2-2.3
 If you are using [Code Hooks](code-hooks.md) and any active theme for your main comic or Extra Comics includes a `scripts/requirements.txt` file for extra Python libraries, install the libraries from each of those files directly as well.
 
 ```
-python -m pip install -r your_content\themes\<theme>\scripts\requirements.txt
+python -m pip install -r "your_content/themes/YOUR_THEME/scripts/requirements.txt"
 ```
 
-If you use different themes for your main comic and any Extra Comics, repeat this for each theme that has its own `scripts/requirements.txt` file.
+Replace `YOUR_THEME` with the theme folder name. If you use different themes for your main comic and any Extra Comics, repeat this for each theme that has its own `scripts/requirements.txt` file.
 
 ### Provide your website address locally
 
@@ -121,7 +121,7 @@ Comic subdirectory = repo_name
 Once your local setup is ready, you can build your site directly on your own PC. Before you do, make sure your repo contains a `your_content/site_root/` folder. comic\_git expects that folder to exist even if it is empty.
 
 ```
-python comic_git_engine\src\build\build_site.py
+python comic_git_engine/src/build/build_site.py
 ```
 
 comic\_git will then build your website using your current templates, settings, and comic files. By default, the finished site is written into a `build` folder inside your repo.
@@ -178,7 +178,7 @@ watches the source types listed below; CSS and JavaScript edits need a manual re
 To build public comic content without deleting future-dated source folders, use:
 
 ```text
-python comic_git_engine\src\build\build_site.py --selective-copy
+python comic_git_engine/src/build/build_site.py --selective-copy
 ```
 
 You can use the same option with `dev_server.py`. Add `--publish-all-comics` when
@@ -219,7 +219,7 @@ settings in the [TOML configuration table](../advanced-editing/toml-configuratio
 For a selective preview that includes scheduled pages, run:
 
 ```text
-python comic_git_engine\src\scripts\dev_server.py --selective-copy --publish-all-comics
+python comic_git_engine/src/scripts/dev_server.py --selective-copy --publish-all-comics
 ```
 
 Dotfiles and dot-directories are excluded by default in selective mode. For exceptions, use `--hidden-paths`
@@ -263,7 +263,7 @@ python -m pip install watchdog
 Then run this from your comic_git repository root:
 
 ```powershell
-python comic_git_engine\src\scripts\dev_server.py
+python comic_git_engine/src/scripts/dev_server.py
 ```
 
 The command prints the local URL to open and watches changes to TOML, INI, text, Markdown, HTML, and template files. Press Ctrl+C to stop it.
@@ -279,7 +279,7 @@ listings, and links that resolve outside the preview folder are not served.
 To deliberately share the preview with another device on your network, use:
 
 ```powershell
-python comic_git_engine\src\scripts\dev_server.py --listen 0.0.0.0
+python comic_git_engine/src/scripts/dev_server.py --listen 0.0.0.0
 ```
 
 Open your computer's LAN address on port 8000 from that device. Anyone who can
@@ -290,7 +290,7 @@ it. Share only on a trusted network, and stop the server when finished.
 To include future-dated pages in a local preview without deleting their source folders, use:
 
 ```powershell
-python comic_git_engine\src\scripts\dev_server.py --publish-all-comics
+python comic_git_engine/src/scripts/dev_server.py --publish-all-comics
 ```
 
 Do **not** use `--delete-scheduled-posts` for an ordinary local preview.
@@ -333,7 +333,7 @@ From the repository root, build into a **separate folder named after the
 repository**:
 
 ```text
-python comic_git_engine\src\build\build_site.py --output-dir repo_name
+python comic_git_engine/src/build/build_site.py --output-dir repo_name
 ```
 
 The build replaces that folder each time it runs, so use it only for generated

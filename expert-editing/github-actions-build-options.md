@@ -6,6 +6,21 @@ These optional settings apply to the reusable build workflow at `@v1.1.1` or a
 later compatible reference. Add them under `with:` in the `call-build-site` job
 of your repository's `.github/workflows/main.yaml`.
 
+## Caller permissions
+
+Keep the following top-level permissions in the workflow that calls comic_git.
+
+```yaml
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+```
+
+The reusable workflow includes a GitHub Pages job. GitHub checks its requested
+permissions before starting the workflow, including when the selected target is
+SFTP or Neocities and the Pages job will be skipped.
+
 ## Caller submodules
 
 The workflow checks out the engine separately using the comic's Engine version.
